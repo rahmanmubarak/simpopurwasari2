@@ -722,31 +722,39 @@
           </div>
         `;
       } else if (state.publicTab === 'atlet') {
+        const getInitials = (name) => (name || 'AT').trim().split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() || '').join('');
         box.innerHTML = `
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
-                <tr>
-                  <th class="px-4 py-3">Nama Atlet</th>
-                  <th class="px-4 py-3">NISN</th>
-                  <th class="px-4 py-3">Sekolah</th>
-                  <th class="px-4 py-3">Cabang Olahraga</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                ${state.data.athletes.map(a => {
-                  const sch = state.data.schools.find(s => s.id === a.schoolId);
-                  return `
-                    <tr class="hover:bg-slate-50">
-                      <td class="px-4 py-3 font-bold text-navy-900">${a.name}</td>
-                      <td class="px-4 py-3 text-slate-600">${a.nisn}</td>
-                      <td class="px-4 py-3 text-slate-700">${sch ? sch.name : '-'}</td>
-                      <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold">${a.category}</span></td>
-                    </tr>
-                  `;
-                }).join('')}
-              </tbody>
-            </table>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
+            ${state.data.athletes.map(a => {
+              const sch = state.data.schools.find(s => s.id === a.schoolId);
+              const schName = sch ? sch.name : '-';
+              const initials = getInitials(a.name);
+              return `
+                <div class="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-slate-200">
+                  ${a.photo
+                    ? `<img src="${a.photo}" alt="${a.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />`
+                    : `<div class="w-full h-full bg-gradient-to-br from-slate-100 to-blue-100 flex items-center justify-center pb-14">
+                        <span class="text-4xl sm:text-5xl font-black text-blue-900/40 tracking-tight">${initials}</span>
+                      </div>`
+                  }
+                  <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-900/50 to-transparent"></div>
+                  <div class="absolute inset-x-0 bottom-0 p-3 text-white space-y-1">
+                    <div class="font-bold text-xs sm:text-sm leading-tight line-clamp-2 drop-shadow">${a.name}</div>
+                    <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-slate-200">
+                      ${sch?.logo
+                        ? `<img src="${sch.logo}" alt="${schName}" class="w-4 h-4 rounded-full object-cover bg-white shrink-0" />`
+                        : `<span class="w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0"><i data-lucide="school" class="w-2.5 h-2.5"></i></span>`
+                      }
+                      <span class="truncate font-medium">${schName}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-gold-400 font-semibold">
+                      <span class="w-4 h-4 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0"><i data-lucide="trophy" class="w-2.5 h-2.5"></i></span>
+                      <span class="truncate">${a.category}</span>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('') || '<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 text-sm">Belum ada data atlet terdaftar.</div>'}
           </div>
         `;
       } else if (state.publicTab === 'cabor') {
@@ -966,28 +974,47 @@
         if (title) title.textContent = isAdmin ? 'Semua Data Atlet' : 'Atlet Sekolah Saya';
         const list = isAdmin ? state.data.athletes : state.data.athletes.filter(a => a.schoolId === state.currentUser.schoolId);
         content.innerHTML = `
-          <form onsubmit="handleAddAthlete(event)" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm grid sm:grid-cols-4 gap-3">
-            <input id="ath-name" type="text" required placeholder="Nama Atlet" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-            <input id="ath-nisn" type="text" required placeholder="NISN" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-            <select id="ath-cat" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-              ${CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('')}
-            </select>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-gold-500 text-navy-950 font-bold text-sm">+ Tambah Atlet</button>
+          <form onsubmit="handleAddAthlete(event)" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm grid sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Atlet</label>
+              <input id="ath-name" type="text" required placeholder="Nama Atlet" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">NISN</label>
+              <input id="ath-nisn" type="text" required placeholder="NISN" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Cabang Olahraga</label>
+              <select id="ath-cat" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                ${CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Foto Atlet (Opsional)</label>
+              <input id="ath-photo" type="file" accept="image/*" class="w-full px-2 py-1.5 rounded-xl border border-slate-300 text-xs bg-white file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-slate-100 file:text-xs file:font-bold" />
+            </div>
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm">+ Tambah Atlet</button>
           </form>
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 text-xs uppercase text-slate-600 border-b">
-                <tr><th class="px-4 py-3">Nama</th><th class="px-4 py-3">NISN</th><th class="px-4 py-3">Cabor</th><th class="px-4 py-3 text-right">Aksi</th></tr>
+                <tr><th class="px-4 py-3">Foto</th><th class="px-4 py-3">Nama</th><th class="px-4 py-3">NISN</th><th class="px-4 py-3">Cabor</th><th class="px-4 py-3 text-right">Aksi</th></tr>
               </thead>
               <tbody class="divide-y">
                 ${list.map(a => `
                   <tr>
+                    <td class="px-4 py-2">
+                      ${a.photo
+                        ? `<img src="${a.photo}" alt="${a.name}" class="w-10 h-12 rounded-lg object-cover border border-slate-200" />`
+                        : `<div class="w-10 h-12 rounded-lg bg-slate-100 text-slate-500 font-bold text-xs flex items-center justify-center border border-slate-200">${(a.name || 'A').slice(0,2).toUpperCase()}</div>`
+                      }
+                    </td>
                     <td class="px-4 py-3 font-bold">${a.name}</td>
                     <td class="px-4 py-3 text-slate-600">${a.nisn}</td>
                     <td class="px-4 py-3">${a.category}</td>
                     <td class="px-4 py-3 text-right"><button onclick="deleteAthlete('${a.id}')" class="text-rose-600 hover:underline text-xs font-bold">Hapus</button></td>
                   </tr>
-                `).join('') || '<tr><td colspan="4" class="p-6 text-center text-slate-500 text-xs">Belum ada data atlet.</td></tr>'}
+                `).join('') || '<tr><td colspan="5" class="p-6 text-center text-slate-500 text-xs">Belum ada data atlet.</td></tr>'}
               </tbody>
             </table>
           </div>
@@ -1050,10 +1077,23 @@
       const nisn = document.getElementById('ath-nisn').value.trim();
       const category = document.getElementById('ath-cat').value;
       const schoolId = state.currentUser.role === 'school' ? state.currentUser.schoolId : (state.data.schools[0]?.id || 's1');
-      state.data.athletes.push({ id: 'a' + Date.now(), schoolId, name, nisn, gender: 'L', grade: '5', category });
-      saveData();
-      renderAdminSection('athletes');
-      showToast('Atlet berhasil ditambahkan');
+      const photoInput = document.getElementById('ath-photo');
+      const file = photoInput && photoInput.files ? photoInput.files[0] : null;
+
+      const saveAth = (photoData) => {
+        state.data.athletes.push({ id: 'a' + Date.now(), schoolId, name, nisn, gender: 'L', grade: '5', category, photo: photoData || '' });
+        saveData();
+        renderAdminSection('athletes');
+        showToast('Atlet berhasil ditambahkan');
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => saveAth(reader.result);
+        reader.readAsDataURL(file);
+      } else {
+        saveAth('');
+      }
     }
 
     function deleteAthlete(id) {
