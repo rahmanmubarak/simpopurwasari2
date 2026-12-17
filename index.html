@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIMPO SD Kecamatan Purwasari 2026</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              700: '#1e3a5f',
+              800: '#132743',
+              900: '#0b192c',
+              950: '#07111f'
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== PORTAL PUBLIK ==================== -->
+  <div id="public-view" class="flex-1 flex flex-col min-h-screen">
+    <!-- Top Navbar -->
+    <header class="bg-navy-900 text-white sticky top-0 z-30 shadow-md border-b border-navy-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 flex items-center justify-center font-black shadow-lg shrink-0">
+            SP
+          </div>
+          <div class="truncate">
+            <div class="font-black text-sm sm:text-base tracking-tight truncate">SIMPO SD PURWASARI 2026</div>
+            <div class="text-[11px] text-slate-300 truncate">KKG PJOK SD Korwilcambidik Kec. Purwasari</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="openTVMode()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-xs font-semibold text-gold-400 border border-navy-700 transition">
+            <i data-lucide="tv" class="w-4 h-4"></i> Layar TV
+          </button>
+          <button onclick="openLoginOrAdmin()" id="btn-header-login" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-bold shadow transition">
+            <i data-lucide="log-in" class="w-4 h-4"></i> <span>Login Admin / Sekolah</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#fbbf24 1px, transparent 1px); background-size: 24px 24px;"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 relative">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Sistem Informasi Manajemen Pertandingan Resmi
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+              O2SN & PORSENI SD <span class="text-gold-400">Kecamatan Purwasari</span> 2026
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+              Portal resmi pemantauan jadwal pertandingan, hasil laga, klasemen, perolehan medali, serta pendataan sekolah SD Negeri & Swasta se-Kecamatan Purwasari, Kabupaten Karawang.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="openLoginModal('register')" class="px-5 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-sm shadow-lg transition inline-flex items-center gap-2">
+                <i data-lucide="user-plus" class="w-4 h-4"></i> Daftar Akun Sekolah
+              </button>
+              <button onclick="openTVMode()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 transition inline-flex items-center gap-2">
+                <i data-lucide="monitor-play" class="w-4 h-4"></i> Mode Layar TV
+              </button>
+            </div>
+          </div>
+
+          <!-- Info Event Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Status Pendaftaran</span>
+                <span id="hero-reg-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">DIBUKA</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-sm">
+                <div class="bg-navy-950/50 rounded-xl p-3 border border-white/10">
+                  <div class="text-xs text-slate-400">Tanggal Pelaksanaan</div>
+                  <div id="hero-event-date" class="font-bold text-white mt-0.5">18 - 19 Des 2026</div>
+                </div>
+                <div class="bg-navy-950/50 rounded-xl p-3 border border-white/10">
+                  <div class="text-xs text-slate-400">Lokasi Utama</div>
+                  <div class="font-bold text-white mt-0.5">Korwil Purwasari</div>
+                </div>
+              </div>
+              <div class="pt-1 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+                <span id="storage-indicator">Tersimpan di LocalStorage</span>
+                <button onclick="refreshAllPublic(true)" class="text-gold-400 hover:underline font-semibold inline-flex items-center gap-1">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Perbarui
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stat Cards -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 w-full relative z-10">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="public-stats-grid"></div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full flex-1 space-y-6">
+      <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-2xl shadow-sm border border-slate-200 overflow-x-auto" id="public-tabs">
+        <button onclick="switchPublicTab('jadwal')" data-tab="jadwal" class="pub-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-navy-900 text-white">Jadwal & Hasil</button>
+        <button onclick="switchPublicTab('medali')" data-tab="medali" class="pub-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">Klasemen Medali</button>
+        <button onclick="switchPublicTab('sekolah')" data-tab="sekolah" class="pub-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">Sekolah SD</button>
+        <button onclick="switchPublicTab('atlet')" data-tab="atlet" class="pub-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">Data Atlet</button>
+        <button onclick="switchPublicTab('cabor')" data-tab="cabor" class="pub-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">Cabang Olahraga</button>
+      </div>
+
+      <!-- Tab Content -->
+      <div id="public-tab-content" class="space-y-4"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-400 py-8 mt-auto border-t border-navy-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div>
+          <div class="font-bold text-white">SIMPO SD Kecamatan Purwasari 2026</div>
+          <div>KKG PJOK SD Korwilcambidik Kec. Purwasari, Kab. Karawang</div>
+        </div>
+        <div class="text-center sm:text-right">
+          <div>Data tersimpan otomatis di browser (LocalStorage)</div>
+          <div class="text-slate-500 mt-0.5">&copy; 2026 Panitia Pelaksana Kec. Purwasari</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== ADMIN & SEKOLAH VIEW ==================== -->
+  <div id="admin-view" class="hidden min-h-screen flex bg-slate-100">
+    <!-- Sidebar -->
+    <aside id="admin-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-navy-900 text-white flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shadow-xl">
+      <div class="h-16 px-4 flex items-center justify-between border-b border-navy-800">
+        <div>
+          <div class="font-black text-sm tracking-tight text-gold-400">SIMPO PANEL</div>
+          <div id="admin-role-label" class="text-[11px] text-slate-400">Administrator</div>
+        </div>
+        <button onclick="toggleAdminSidebar(false)" class="lg:hidden text-slate-300 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <nav id="admin-nav-list" class="p-3 space-y-1 flex-1 overflow-y-auto"></nav>
+      <div class="p-3 border-t border-navy-800 space-y-1.5">
+        <button onclick="goToPublic()" class="w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-semibold text-slate-200 hover:bg-navy-800 transition">
+          <i data-lucide="globe" class="w-4 h-4 text-gold-400"></i> Lihat Portal Publik
+        </button>
+        <button onclick="logoutAdmin()" class="w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-semibold text-rose-300 hover:bg-rose-950/60 transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i> Keluar Akun
+        </button>
+      </div>
+    </aside>
+
+    <!-- Admin Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleAdminSidebar(true)" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 text-slate-700">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <h2 id="admin-page-title" class="font-extrabold text-base sm:text-lg text-navy-900">Dashboard Utama</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> LocalStorage Aktif
+          </span>
+          <div id="admin-avatar" class="w-9 h-9 rounded-full bg-navy-900 text-gold-400 font-black text-xs flex items-center justify-center">AD</div>
+        </div>
+      </header>
+      <main id="admin-content" class="p-4 sm:p-6 flex-1 overflow-y-auto space-y-6"></main>
+    </div>
+  </div>
+
+  <!-- ==================== TV MODE VIEW ==================== -->
+  <div id="tv-view" class="hidden fixed inset-0 z-50 bg-navy-950 text-white flex flex-col overflow-hidden">
+    <div class="px-6 py-4 bg-navy-900 border-b border-navy-800 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gold-500 text-navy-950 flex items-center justify-center font-black">TV</div>
+        <div>
+          <div class="font-black text-lg tracking-tight">LAYAR INFORMASI — SIMPO SD PURWASARI 2026</div>
+          <div class="text-xs text-slate-300">Diperbarui otomatis • Mode Layar Penuh</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div id="tv-clock" class="font-mono text-xl font-bold text-gold-400">00:00:00</div>
+        <button onclick="closeTVMode()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Tutup TV</button>
+      </div>
+    </div>
+    <div id="tv-content" class="flex-1 p-6 grid lg:grid-cols-2 gap-6 overflow-y-auto"></div>
+  </div>
+
+  <!-- ==================== LOGIN / REGISTER MODAL ==================== -->
+  <div id="login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200">
+      <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base">Akses SIMPO SD Purwasari 2026</h3>
+          <p class="text-xs text-slate-300">Login Admin atau Akun Sekolah (NPSN)</p>
+        </div>
+        <button onclick="closeModal('login-modal')" class="text-slate-300 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+          <button type="button" onclick="switchAuthTab('login')" id="auth-tab-login" class="py-2 rounded-lg text-xs font-bold bg-white text-navy-900 shadow-sm">Masuk (Login)</button>
+          <button type="button" onclick="switchAuthTab('register')" id="auth-tab-register" class="py-2 rounded-lg text-xs font-bold text-slate-600">Daftar Akun Sekolah</button>
+        </div>
+
+        <!-- Form Login -->
+        <form id="form-login" onsubmit="handleLogin(event)" class="space-y-3">
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 space-y-1">
+            <div><strong>Admin:</strong> username <code class="bg-white px-1 rounded">admin</code> | sandi <code class="bg-white px-1 rounded">admin</code></div>
+            <div><strong>Demo Sekolah:</strong> NPSN <code class="bg-white px-1 rounded">20236601</code> | sandi <code class="bg-white px-1 rounded">123456</code></div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Username / NPSN</label>
+            <input id="login-username" type="text" required placeholder="admin atau NPSN sekolah" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-700 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi</label>
+            <input id="login-password" type="password" required placeholder="Masukkan kata sandi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-700 outline-none" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow transition">
+            Masuk ke Dashboard
+          </button>
+        </form>
+
+        <!-- Form Register Sekolah -->
+        <form id="form-register" onsubmit="handleRegisterSchool(event)" class="hidden space-y-3">
+          <p class="text-xs text-slate-600">Buat akun sekolah baru menggunakan <strong>NPSN</strong> untuk melengkapi profil sekolah & mendaftarkan atlet.</p>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">NPSN (sebagai Username)</label>
+            <input id="reg-npsn" type="text" required placeholder="Contoh: 20236630" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Sekolah</label>
+            <input id="reg-name" type="text" required placeholder="Contoh: SDN Purwasari IV" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Status Sekolah</label>
+            <select id="reg-status" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+              <option value="Negeri">SD Negeri</option>
+              <option value="Swasta">SD Swasta</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi</label>
+            <input id="reg-password" type="password" minlength="4" required placeholder="Min. 4 karakter" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-sm shadow transition">
+            Daftar & Masuk sebagai Sekolah
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[60] space-y-2 pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const STORAGE_KEY = 'simpo_purwasari_sd_2026_data';
+
+    const CATEGORIES = [
+      'Atletik Kids Putra', 'Atletik Kids Putri',
+      'Bulutangkis Putra', 'Bulutangkis Putri',
+      'Tenis Meja Putra', 'Tenis Meja Putri',
+      'Renang Putra', 'Renang Putri',
+      'Pencak Silat Putra', 'Pencak Silat Putri',
+      'Karate Putra', 'Karate Putri',
+      'Futsal SD', 'Bola Voli Mini'
+    ];
+
+    const DEFAULT_DATA = {
+      settings: {
+        title: 'SIMPO SD Kecamatan Purwasari 2026',
+        registrationOpen: true,
+        eventDate: '18 - 19 Des 2026'
+      },
+      schools: [
+        { id: 's1', npsn: '20236601', name: 'SDN Purwasari I', status: 'Negeri', contact: '081234567801', coach: 'Budi Santoso, S.Pd', logo: '' },
+        { id: 's2', npsn: '20236602', name: 'SDN Purwasari II', status: 'Negeri', contact: '081234567802', coach: 'Siti Aminah, S.Pd', logo: '' },
+        { id: 's3', npsn: '20236603', name: 'SDN Cengkong I', status: 'Negeri', contact: '081234567803', coach: 'Ahmad Fauzi, S.Pd', logo: '' },
+        { id: 's4', npsn: '20236604', name: 'SDN Sukasari I', status: 'Negeri', contact: '081234567804', coach: 'Rina Marlina, S.Pd', logo: '' },
+        { id: 's5', npsn: '20236605', name: 'SDN Tamelang I', status: 'Negeri', contact: '081234567805', coach: 'Dedi Kurniawan, S.Pd', logo: '' },
+        { id: 's6', npsn: '20236606', name: 'SDIT Al-Ikhlas Purwasari', status: 'Swasta', contact: '081234567806', coach: 'Hendra Wijaya, S.Pd', logo: '' }
+      ],
+      athletes: [
+        { id: 'a1', schoolId: 's1', name: 'Rizky Pratama', nisn: '0145678901', gender: 'L', grade: '5', category: 'Bulutangkis Putra' },
+        { id: 'a2', schoolId: 's2', name: 'Nabila Putri', nisn: '0145678902', gender: 'P', grade: '6', category: 'Atletik Kids Putri' },
+        { id: 'a3', schoolId: 's3', name: 'Fajar Ramadhan', nisn: '0145678903', gender: 'L', grade: '6', category: 'Futsal SD' },
+        { id: 'a4', schoolId: 's6', name: 'Aisyah Rahma', nisn: '0145678904', gender: 'P', grade: '5', category: 'Pencak Silat Putri' }
+      ],
+      matches: [
+        { id: 'm1', category: 'Bulutangkis Putra', teamA: 'SDN Purwasari I', teamB: 'SDN Purwasari II', scoreA: 2, scoreB: 1, date: '18 Des 2026', time: '08:30', venue: 'GOR Purwasari', status: 'Selesai' },
+        { id: 'm2', category: 'Futsal SD', teamA: 'SDN Cengkong I', teamB: 'SDIT Al-Ikhlas Purwasari', scoreA: 3, scoreB: 2, date: '18 Des 2026', time: '10:00', venue: 'Lap. Futsal Korwil', status: 'Berlangsung' },
+        { id: 'm3', category: 'Bola Voli Mini', teamA: 'SDN Sukasari I', teamB: 'SDN Tamelang I', scoreA: 0, scoreB: 0, date: '19 Des 2026', time: '09:00', venue: 'Lap. SDN Purwasari I', status: 'Dijadwalkan' }
+      ],
+      medals: [
+        { schoolId: 's1', gold: 2, silver: 1, bronze: 1 },
+        { schoolId: 's3', gold: 1, silver: 2, bronze: 0 },
+        { schoolId: 's2', gold: 1, silver: 0, bronze: 2 },
+        { schoolId: 's6', gold: 0, silver: 1, bronze: 1 }
+      ],
+      users: [
+        { username: 'admin', password: 'admin', role: 'admin', name: 'Administrator', schoolId: null },
+        { username: '20236601', password: '123456', role: 'school', name: 'SDN Purwasari I', schoolId: 's1' }
+      ]
+    };
+
+    let state = {
+      data: null,
+      currentUser: null,
+      publicTab: 'jadwal',
+      adminSection: 'dashboard',
+      tvTimer: null
+    };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state.data = JSON.parse(raw);
+        } else {
+          state.data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+          saveData();
+        }
+      } catch (e) {
+        state.data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+        const ind = document.getElementById('storage-indicator');
+        if (ind) ind.textContent = 'Tersimpan di LocalStorage • ' + new Date().toLocaleTimeString('id-ID');
+      } catch (e) {
+        showToast('Gagal menyimpan ke LocalStorage', 'error');
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const color = type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-navy-900' : 'bg-emerald-600';
+      el.className = `${color} text-white px-4 py-3 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2 pointer-events-auto transition-all`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function openLoginModal(tab = 'login') {
+      switchAuthTab(tab);
+      openModal('login-modal');
+    }
+
+    function openLoginOrAdmin() {
+      if (state.currentUser) {
+        showAdminView();
+      } else {
+        openLoginModal('login');
+      }
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+      document.getElementById('form-register').classList.toggle('hidden', isLogin);
+      document.getElementById('auth-tab-login').className = isLogin
+        ? 'py-2 rounded-lg text-xs font-bold bg-white text-navy-900 shadow-sm'
+        : 'py-2 rounded-lg text-xs font-bold text-slate-600';
+      document.getElementById('auth-tab-register').className = !isLogin
+        ? 'py-2 rounded-lg text-xs font-bold bg-white text-navy-900 shadow-sm'
+        : 'py-2 rounded-lg text-xs font-bold text-slate-600';
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('login-username').value.trim();
+      const p = document.getElementById('login-password').value;
+      const found = state.data.users.find(x => x.username === u && x.password === p);
+      if (!found) {
+        showToast('Username/NPSN atau kata sandi salah!', 'error');
+        return;
+      }
+      state.currentUser = found;
+      closeModal('login-modal');
+      showToast('Selamat datang, ' + found.name);
+      state.adminSection = 'dashboard';
+      showAdminView();
+    }
+
+    function handleRegisterSchool(e) {
+      e.preventDefault();
+      const npsn = document.getElementById('reg-npsn').value.trim();
+      const name = document.getElementById('reg-name').value.trim();
+      const status = document.getElementById('reg-status').value;
+      const password = document.getElementById('reg-password').value;
+
+      if (state.data.users.some(u => u.username === npsn)) {
+        showToast('NPSN tersebut sudah terdaftar!', 'error');
+        return;
+      }
+      const schoolId = 's' + Date.now();
+      state.data.schools.push({ id: schoolId, npsn, name, status, contact: '', coach: '', logo: '' });
+      const newUser = { username: npsn, password, role: 'school', name, schoolId };
+      state.data.users.push(newUser);
+      saveData();
+      state.currentUser = newUser;
+      closeModal('login-modal');
+      showToast('Akun sekolah berhasil dibuat!');
+      state.adminSection = 'dashboard';
+      showAdminView();
+    }
+
+    function logoutAdmin() {
+      state.currentUser = null;
+      goToPublic();
+      showToast('Anda telah keluar dari akun', 'info');
+    }
+
+    function goToPublic() {
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('public-view').classList.remove('hidden');
+      refreshAllPublic();
+    }
+
+    function showAdminView() {
+      document.getElementById('public-view').classList.add('hidden');
+      document.getElementById('admin-view').classList.remove('hidden');
+      document.getElementById('admin-role-label').textContent = state.currentUser.role === 'admin' ? 'Administrator' : 'Akun Sekolah • ' + state.currentUser.username;
+      document.getElementById('admin-avatar').textContent = state.currentUser.role === 'admin' ? 'AD' : 'SD';
+      renderAdminNav();
+      renderAdminSection(state.adminSection);
+    }
+
+    function toggleAdminSidebar(open) {
+      const sb = document.getElementById('admin-sidebar');
+      if (!sb) return;
+      sb.classList.toggle('-translate-x-full', !open);
+    }
+
+    // ==================== PORTAL PUBLIK ====================
+    function refreshAllPublic(notify = false) {
+      const badge = document.getElementById('hero-reg-badge');
+      if (badge) {
+        badge.textContent = state.data.settings.registrationOpen ? 'DIBUKA' : 'DITUTUP';
+        badge.className = state.data.settings.registrationOpen
+          ? 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+          : 'px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+      }
+      const dateEl = document.getElementById('hero-event-date');
+      if (dateEl) dateEl.textContent = state.data.settings.eventDate;
+
+      const loginBtn = document.getElementById('btn-header-login');
+      if (loginBtn) {
+        loginBtn.querySelector('span').textContent = state.currentUser ? 'Dashboard Panel' : 'Login Admin / Sekolah';
+      }
+
+      renderPublicStats();
+      renderPublicTab();
+      if (window.lucide) lucide.createIcons();
+      if (notify) showToast('Data portal berhasil diperbarui');
+    }
+
+    function renderPublicStats() {
+      const grid = document.getElementById('public-stats-grid');
+      if (!grid) return;
+      const cards = [
+        { label: 'Sekolah Terdaftar', value: state.data.schools.length, icon: 'school', color: 'text-blue-600 bg-blue-50' },
+        { label: 'Atlet Terdaftar', value: state.data.athletes.length, icon: 'users', color: 'text-emerald-600 bg-emerald-50' },
+        { label: 'Total Pertandingan', value: state.data.matches.length, icon: 'trophy', color: 'text-amber-600 bg-amber-50' },
+        { label: 'Cabang Olahraga', value: CATEGORIES.length, icon: 'medal', color: 'text-purple-600 bg-purple-50' }
+      ];
+      grid.innerHTML = cards.map(c => `
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl ${c.color} flex items-center justify-center shrink-0">
+            <i data-lucide="${c.icon}" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-2xl font-black text-navy-900 leading-none">${c.value}</div>
+            <div class="text-xs font-medium text-slate-500 mt-1">${c.label}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function switchPublicTab(tab) {
+      state.publicTab = tab;
+      document.querySelectorAll('.pub-tab').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'pub-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-navy-900 text-white'
+          : 'pub-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100';
+      });
+      renderPublicTab();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderPublicTab() {
+      const box = document.getElementById('public-tab-content');
+      if (!box) return;
+
+      if (state.publicTab === 'jadwal') {
+        box.innerHTML = `
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${state.data.matches.map(m => `
+              <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-navy-900 bg-slate-100 px-2.5 py-1 rounded-lg">${m.category}</span>
+                  <span class="px-2 py-0.5 rounded-full font-bold ${m.status === 'Selesai' ? 'bg-emerald-100 text-emerald-700' : m.status === 'Berlangsung' ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-600'}">${m.status}</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 py-2">
+                  <div class="font-bold text-sm text-navy-900 flex-1">${m.teamA}</div>
+                  <div class="px-3 py-1.5 rounded-xl bg-navy-900 text-gold-400 font-black text-base tracking-wider">${m.scoreA} - ${m.scoreB}</div>
+                  <div class="font-bold text-sm text-navy-900 flex-1 text-right">${m.teamB}</div>
+                </div>
+                <div class="text-xs text-slate-500 pt-2 border-t border-slate-100 flex items-center justify-between">
+                  <span>${m.date} • ${m.time}</span>
+                  <span class="font-medium">${m.venue}</span>
+                </div>
+              </div>
+            `).join('') || '<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 text-sm">Belum ada jadwal pertandingan.</div>'}
+          </div>
+        `;
+      } else if (state.publicTab === 'medali') {
+        const rows = state.data.medals
+          .map(md => {
+            const sch = state.data.schools.find(s => s.id === md.schoolId) || { name: 'Sekolah', status: '-' };
+            return { ...md, name: sch.name, status: sch.status, total: md.gold + md.silver + md.bronze };
+          })
+          .sort((a, b) => b.gold - a.gold || b.silver - a.silver || b.bronze - a.bronze);
+
+        box.innerHTML = `
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-3">Rank</th>
+                  <th class="px-4 py-3">Sekolah</th>
+                  <th class="px-4 py-3 text-center">Emas</th>
+                  <th class="px-4 py-3 text-center">Perak</th>
+                  <th class="px-4 py-3 text-center">Perunggu</th>
+                  <th class="px-4 py-3 text-center">Total</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${rows.map((r, i) => `
+                  <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-3 font-black text-navy-900">#${i + 1}</td>
+                    <td class="px-4 py-3"><div class="font-bold text-navy-900">${r.name}</div><div class="text-xs text-slate-500">${r.status}</div></td>
+                    <td class="px-4 py-3 text-center font-bold text-amber-600">${r.gold}</td>
+                    <td class="px-4 py-3 text-center font-bold text-slate-500">${r.silver}</td>
+                    <td class="px-4 py-3 text-center font-bold text-orange-700">${r.bronze}</td>
+                    <td class="px-4 py-3 text-center font-black text-navy-900">${r.total}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (state.publicTab === 'sekolah') {
+        box.innerHTML = `
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${state.data.schools.map(s => `
+              <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex items-center gap-4">
+                ${s.logo
+                  ? `<img src="${s.logo}" alt="${s.name}" class="w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0" />`
+                  : `<div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 font-black flex items-center justify-center shrink-0">SD</div>`}
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-navy-900 truncate">${s.name}</div>
+                  <div class="text-xs text-slate-500">NPSN: ${s.npsn} • ${s.status}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (state.publicTab === 'atlet') {
+        box.innerHTML = `
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-3">Nama Atlet</th>
+                  <th class="px-4 py-3">NISN</th>
+                  <th class="px-4 py-3">Sekolah</th>
+                  <th class="px-4 py-3">Cabang Olahraga</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.data.athletes.map(a => {
+                  const sch = state.data.schools.find(s => s.id === a.schoolId);
+                  return `
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-4 py-3 font-bold text-navy-900">${a.name}</td>
+                      <td class="px-4 py-3 text-slate-600">${a.nisn}</td>
+                      <td class="px-4 py-3 text-slate-700">${sch ? sch.name : '-'}</td>
+                      <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold">${a.category}</span></td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (state.publicTab === 'cabor') {
+        box.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+            ${CATEGORIES.map(c => `
+              <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm font-bold text-xs sm:text-sm text-navy-900 flex items-center gap-2.5">
+                <i data-lucide="award" class="w-4 h-4 text-gold-500 shrink-0"></i>
+                <span>${c}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    // ==================== TV MODE ====================
+    function openTVMode() {
+      document.getElementById('tv-view').classList.remove('hidden');
+      renderTVContent();
+      updateTVClock();
+      if (state.tvTimer) clearInterval(state.tvTimer);
+      state.tvTimer = setInterval(updateTVClock, 1000);
+    }
+
+    function closeTVMode() {
+      document.getElementById('tv-view').classList.add('hidden');
+      if (state.tvTimer) clearInterval(state.tvTimer);
+    }
+
+    function updateTVClock() {
+      const el = document.getElementById('tv-clock');
+      if (el) el.textContent = new Date().toLocaleTimeString('id-ID');
+    }
+
+    function renderTVContent() {
+      const box = document.getElementById('tv-content');
+      if (!box) return;
+      box.innerHTML = `
+        <div class="bg-navy-900 rounded-2xl p-6 border border-navy-800 space-y-4">
+          <h3 class="text-gold-400 font-black text-lg uppercase tracking-wide">Jadwal & Skor Pertandingan</h3>
+          ${state.data.matches.map(m => `
+            <div class="bg-navy-950 rounded-xl p-4 border border-navy-800 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-slate-400">${m.category} • ${m.status}</div>
+                <div class="font-bold text-base mt-1">${m.teamA} vs ${m.teamB}</div>
+              </div>
+              <div class="px-4 py-2 rounded-xl bg-gold-500 text-navy-950 font-black text-xl">${m.scoreA} - ${m.scoreB}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="bg-navy-900 rounded-2xl p-6 border border-navy-800 space-y-4">
+          <h3 class="text-gold-400 font-black text-lg uppercase tracking-wide">Klasemen Medali Teratas</h3>
+          ${state.data.medals.map((md, i) => {
+            const sch = state.data.schools.find(s => s.id === md.schoolId) || { name: 'Sekolah' };
+            return `
+              <div class="bg-navy-950 rounded-xl p-4 border border-navy-800 flex items-center justify-between">
+                <div class="font-bold text-base">#${i + 1} ${sch.name}</div>
+                <div class="flex gap-3 text-sm font-black">
+                  <span class="text-amber-400">🥇 ${md.gold}</span>
+                  <span class="text-slate-300">🥈 ${md.silver}</span>
+                  <span class="text-orange-400">🥉 ${md.bronze}</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // ==================== ADMIN & SEKOLAH DASHBOARD ====================
+    function renderAdminNav() {
+      const nav = document.getElementById('admin-nav-list');
+      if (!nav) return;
+      const isAdmin = state.currentUser.role === 'admin';
+      const items = isAdmin
+        ? [
+            { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard' },
+            { id: 'schools', label: 'Data Sekolah SD', icon: 'school' },
+            { id: 'athletes', label: 'Data Atlet', icon: 'users' },
+            { id: 'settings', label: 'Pengaturan & Backup', icon: 'settings' }
+          ]
+        : [
+            { id: 'dashboard', label: 'Profil Sekolah', icon: 'school' },
+            { id: 'athletes', label: 'Atlet Sekolah Saya', icon: 'users' }
+          ];
+
+      nav.innerHTML = items.map(item => `
+        <button onclick="renderAdminSection('${item.id}'); toggleAdminSidebar(false);" class="w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-bold transition ${state.adminSection === item.id ? 'bg-gold-500 text-navy-950' : 'text-slate-300 hover:bg-navy-800'}">
+          <i data-lucide="${item.icon}" class="w-4 h-4"></i> ${item.label}
+        </button>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderAdminSection(section) {
+      state.adminSection = section;
+      renderAdminNav();
+      const title = document.getElementById('admin-page-title');
+      const content = document.getElementById('admin-content');
+      if (!content) return;
+
+      const isAdmin = state.currentUser.role === 'admin';
+
+      if (section === 'dashboard') {
+        if (isAdmin) {
+          if (title) title.textContent = 'Dashboard Utama Admin';
+          content.innerHTML = `
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><div class="text-xs text-slate-500">Total Sekolah</div><div class="text-3xl font-black text-navy-900 mt-1">${state.data.schools.length}</div></div>
+              <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><div class="text-xs text-slate-500">Total Atlet</div><div class="text-3xl font-black text-navy-900 mt-1">${state.data.athletes.length}</div></div>
+              <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"><div class="text-xs text-slate-500">Total Pertandingan</div><div class="text-3xl font-black text-navy-900 mt-1">${state.data.matches.length}</div></div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+              <h3 class="font-bold text-navy-900 mb-2">Selamat datang di Panel Admin SIMPO SD Purwasari 2026</h3>
+              <p class="text-sm text-slate-600">Gunakan menu di samping untuk mengelola data sekolah, melihat atlet terdaftar, serta melakukan ekspor/impor backup JSON.</p>
+            </div>
+          `;
+        } else {
+          if (title) title.textContent = 'Profil Sekolah Saya';
+          const sch = state.data.schools.find(s => s.id === state.currentUser.schoolId);
+          content.innerHTML = `
+            <form onsubmit="handleUpdateMySchool(event)" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm max-w-2xl space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">NPSN</label>
+                  <input type="text" value="${sch.npsn}" disabled class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Status</label>
+                  <input type="text" value="${sch.status}" disabled class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Sekolah</label>
+                <input id="sch-name" type="text" value="${sch.name}" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">No. Kontak / WA</label>
+                  <input id="sch-contact" type="text" value="${sch.contact || ''}" placeholder="08..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Guru Pendamping / Pelatih</label>
+                  <input id="sch-coach" type="text" value="${sch.coach || ''}" placeholder="Nama lengkap" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow">Simpan Profil Sekolah</button>
+            </form>
+          `;
+        }
+      } else if (section === 'schools' && isAdmin) {
+        if (title) title.textContent = 'Kelola Data Sekolah SD';
+        content.innerHTML = `
+          <form onsubmit="handleAddSchoolAdmin(event)" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm grid sm:grid-cols-4 gap-3">
+            <input id="adm-npsn" type="text" required placeholder="NPSN" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <input id="adm-name" type="text" required placeholder="Nama Sekolah" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <select id="adm-status" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+              <option value="Negeri">Negeri</option>
+              <option value="Swasta">Swasta</option>
+            </select>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 text-white font-bold text-sm">+ Tambah Sekolah</button>
+          </form>
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 text-xs uppercase text-slate-600 border-b">
+                <tr><th class="px-4 py-3">NPSN</th><th class="px-4 py-3">Nama Sekolah</th><th class="px-4 py-3">Status</th><th class="px-4 py-3 text-right">Aksi</th></tr>
+              </thead>
+              <tbody class="divide-y">
+                ${state.data.schools.map(s => `
+                  <tr>
+                    <td class="px-4 py-3 font-mono text-xs">${s.npsn}</td>
+                    <td class="px-4 py-3 font-bold">${s.name}</td>
+                    <td class="px-4 py-3">${s.status}</td>
+                    <td class="px-4 py-3 text-right"><button onclick="deleteSchool('${s.id}')" class="text-rose-600 hover:underline text-xs font-bold">Hapus</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (section === 'athletes') {
+        if (title) title.textContent = isAdmin ? 'Semua Data Atlet' : 'Atlet Sekolah Saya';
+        const list = isAdmin ? state.data.athletes : state.data.athletes.filter(a => a.schoolId === state.currentUser.schoolId);
+        content.innerHTML = `
+          <form onsubmit="handleAddAthlete(event)" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm grid sm:grid-cols-4 gap-3">
+            <input id="ath-name" type="text" required placeholder="Nama Atlet" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <input id="ath-nisn" type="text" required placeholder="NISN" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <select id="ath-cat" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+              ${CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('')}
+            </select>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-gold-500 text-navy-950 font-bold text-sm">+ Tambah Atlet</button>
+          </form>
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 text-xs uppercase text-slate-600 border-b">
+                <tr><th class="px-4 py-3">Nama</th><th class="px-4 py-3">NISN</th><th class="px-4 py-3">Cabor</th><th class="px-4 py-3 text-right">Aksi</th></tr>
+              </thead>
+              <tbody class="divide-y">
+                ${list.map(a => `
+                  <tr>
+                    <td class="px-4 py-3 font-bold">${a.name}</td>
+                    <td class="px-4 py-3 text-slate-600">${a.nisn}</td>
+                    <td class="px-4 py-3">${a.category}</td>
+                    <td class="px-4 py-3 text-right"><button onclick="deleteAthlete('${a.id}')" class="text-rose-600 hover:underline text-xs font-bold">Hapus</button></td>
+                  </tr>
+                `).join('') || '<tr><td colspan="4" class="p-6 text-center text-slate-500 text-xs">Belum ada data atlet.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (section === 'settings' && isAdmin) {
+        if (title) title.textContent = 'Pengaturan & Backup Data';
+        content.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm max-w-xl space-y-4">
+            <div class="flex items-center justify-between p-4 rounded-xl bg-slate-50 border">
+              <div>
+                <div class="font-bold text-sm text-navy-900">Status Pendaftaran</div>
+                <div class="text-xs text-slate-500">Buka atau tutup pendaftaran publik</div>
+              </div>
+              <button onclick="toggleRegistration()" class="px-4 py-2 rounded-xl text-xs font-bold ${state.data.settings.registrationOpen ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                ${state.data.settings.registrationOpen ? 'DIBUKA' : 'DITUTUP'}
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="exportBackupJSON()" class="px-4 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-bold">Ekspor Backup JSON</button>
+              <button onclick="resetAllData()" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Reset ke Data Default</button>
+            </div>
+          </div>
+        `;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handleUpdateMySchool(e) {
+      e.preventDefault();
+      const sch = state.data.schools.find(s => s.id === state.currentUser.schoolId);
+      if (!sch) return;
+      sch.name = document.getElementById('sch-name').value.trim();
+      sch.contact = document.getElementById('sch-contact').value.trim();
+      sch.coach = document.getElementById('sch-coach').value.trim();
+      saveData();
+      showToast('Profil sekolah berhasil disimpan!');
+    }
+
+    function handleAddSchoolAdmin(e) {
+      e.preventDefault();
+      const npsn = document.getElementById('adm-npsn').value.trim();
+      const name = document.getElementById('adm-name').value.trim();
+      const status = document.getElementById('adm-status').value;
+      state.data.schools.push({ id: 's' + Date.now(), npsn, name, status, contact: '', coach: '', logo: '' });
+      saveData();
+      renderAdminSection('schools');
+      showToast('Sekolah berhasil ditambahkan');
+    }
+
+    function deleteSchool(id) {
+      state.data.schools = state.data.schools.filter(s => s.id !== id);
+      saveData();
+      renderAdminSection('schools');
+      showToast('Sekolah dihapus', 'info');
+    }
+
+    function handleAddAthlete(e) {
+      e.preventDefault();
+      const name = document.getElementById('ath-name').value.trim();
+      const nisn = document.getElementById('ath-nisn').value.trim();
+      const category = document.getElementById('ath-cat').value;
+      const schoolId = state.currentUser.role === 'school' ? state.currentUser.schoolId : (state.data.schools[0]?.id || 's1');
+      state.data.athletes.push({ id: 'a' + Date.now(), schoolId, name, nisn, gender: 'L', grade: '5', category });
+      saveData();
+      renderAdminSection('athletes');
+      showToast('Atlet berhasil ditambahkan');
+    }
+
+    function deleteAthlete(id) {
+      state.data.athletes = state.data.athletes.filter(a => a.id !== id);
+      saveData();
+      renderAdminSection('athletes');
+      showToast('Atlet dihapus', 'info');
+    }
+
+    function toggleRegistration() {
+      state.data.settings.registrationOpen = !state.data.settings.registrationOpen;
+      saveData();
+      renderAdminSection('settings');
+      showToast('Status pendaftaran diperbarui');
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'backup_simpo_purwasari_2026.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON berhasil diunduh');
+    }
+
+    function resetAllData() {
+      state.data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveData();
+      renderAdminSection('settings');
+      showToast('Data dikembalikan ke default', 'info');
+    }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      refreshAllPublic();
+    });
+  </script>
+</body>
+</html>
