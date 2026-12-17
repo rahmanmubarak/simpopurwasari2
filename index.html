@@ -121,15 +121,36 @@
 
     <!-- Stat Cards -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 w-full relative z-10">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="public-stats-grid"></div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4" id="public-stats-grid"></div>
     </section>
 
     <!-- Navigation Tabs -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full flex-1 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-md shrink-0">
+            <i data-lucide="calendar-days" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-navy-900">Jadwal, Hasil & Perolehan Medali</h2>
+            <p class="text-xs text-slate-500">Pantau jadwal pertandingan, hasil laga, tim, dan statistik medali secara real-time.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="refreshAllPublic(true)" class="px-3.5 py-2 rounded-xl border border-blue-200 bg-white hover:bg-blue-50 text-blue-700 text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Perbarui Data
+          </button>
+          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak
+          </button>
+        </div>
+      </div>
+
       <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-2xl shadow-sm border border-slate-200 overflow-x-auto" id="public-tabs">
         <button onclick="switchPublicTab('jadwal')" data-tab="jadwal" class="pub-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-navy-900 text-white">Jadwal & Hasil</button>
         <button onclick="switchPublicTab('medali')" data-tab="medali" class="pub-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">Klasemen Medali</button>
         <button onclick="switchPublicTab('sekolah')" data-tab="sekolah" class="pub-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">Sekolah SD</button>
+        <button onclick="switchPublicTab('tim')" data-tab="tim" class="pub-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">Tim</button>
         <button onclick="switchPublicTab('atlet')" data-tab="atlet" class="pub-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">Data Atlet</button>
         <button onclick="switchPublicTab('cabor')" data-tab="cabor" class="pub-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">Cabang Olahraga</button>
       </div>
@@ -320,6 +341,13 @@
         { id: 'a3', schoolId: 's3', name: 'Fajar Ramadhan', nisn: '0145678903', gender: 'L', grade: '6', category: 'Futsal SD' },
         { id: 'a4', schoolId: 's6', name: 'Aisyah Rahma', nisn: '0145678904', gender: 'P', grade: '5', category: 'Pencak Silat Putri' }
       ],
+      teams: [
+        { id: 't1', schoolId: 's1', name: 'Tim Bulutangkis SDN Purwasari I', category: 'Bulutangkis Putra', coach: 'Budi Santoso, S.Pd', members: 2 },
+        { id: 't2', schoolId: 's2', name: 'Tim Bulutangkis SDN Purwasari II', category: 'Bulutangkis Putra', coach: 'Siti Aminah, S.Pd', members: 2 },
+        { id: 't3', schoolId: 's3', name: 'Tim Futsal SDN Cengkong I', category: 'Futsal SD', coach: 'Ahmad Fauzi, S.Pd', members: 10 },
+        { id: 't4', schoolId: 's6', name: 'Tim Futsal SDIT Al-Ikhlas', category: 'Futsal SD', coach: 'Hendra Wijaya, S.Pd', members: 10 },
+        { id: 't5', schoolId: 's4', name: 'Tim Voli Mini SDN Sukasari I', category: 'Bola Voli Mini', coach: 'Rina Marlina, S.Pd', members: 6 }
+      ],
       matches: [
         { id: 'm1', category: 'Bulutangkis Putra', teamA: 'SDN Purwasari I', teamB: 'SDN Purwasari II', scoreA: 2, scoreB: 1, date: '18 Des 2026', time: '08:30', venue: 'GOR Purwasari', status: 'Selesai' },
         { id: 'm2', category: 'Futsal SD', teamA: 'SDN Cengkong I', teamB: 'SDIT Al-Ikhlas Purwasari', scoreA: 3, scoreB: 2, date: '18 Des 2026', time: '10:00', venue: 'Lap. Futsal Korwil', status: 'Berlangsung' },
@@ -350,6 +378,9 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           state.data = JSON.parse(raw);
+          if (!state.data.teams) {
+            state.data.teams = JSON.parse(JSON.stringify(DEFAULT_DATA.teams));
+          }
         } else {
           state.data = JSON.parse(JSON.stringify(DEFAULT_DATA));
           saveData();
@@ -509,22 +540,66 @@
       const grid = document.getElementById('public-stats-grid');
       if (!grid) return;
       const cards = [
-        { label: 'Sekolah Terdaftar', value: state.data.schools.length, icon: 'school', color: 'text-blue-600 bg-blue-50' },
-        { label: 'Atlet Terdaftar', value: state.data.athletes.length, icon: 'users', color: 'text-emerald-600 bg-emerald-50' },
-        { label: 'Total Pertandingan', value: state.data.matches.length, icon: 'trophy', color: 'text-amber-600 bg-amber-50' },
-        { label: 'Cabang Olahraga', value: CATEGORIES.length, icon: 'medal', color: 'text-purple-600 bg-purple-50' }
+        { label: 'Sekolah Terdaftar', value: state.data.schools.length, icon: 'school', iconBg: 'bg-emerald-500 text-white', linkText: 'text-emerald-400', tab: 'sekolah' },
+        { label: 'Atlet', value: state.data.athletes.length, icon: 'user-check', iconBg: 'bg-blue-500 text-white', linkText: 'text-blue-400', tab: 'atlet' },
+        { label: 'Tim', value: (state.data.teams || []).length, icon: 'users', iconBg: 'bg-orange-500 text-white', linkText: 'text-orange-400', tab: 'tim' },
+        { label: 'Pertandingan', value: state.data.matches.length, icon: 'trophy', iconBg: 'bg-amber-500 text-navy-950', linkText: 'text-amber-400', tab: 'jadwal' }
       ];
       grid.innerHTML = cards.map(c => `
-        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-xl ${c.color} flex items-center justify-center shrink-0">
-            <i data-lucide="${c.icon}" class="w-5 h-5"></i>
+        <button type="button" onclick="goToPublicTab('${c.tab}')" class="text-left group bg-gradient-to-br from-navy-900 to-navy-950 hover:from-navy-800 hover:to-navy-900 text-white rounded-2xl p-4 sm:p-5 shadow-lg border border-white/10 transition flex items-center gap-3.5 relative overflow-hidden">
+          <div class="w-12 h-12 rounded-xl ${c.iconBg} flex items-center justify-center shrink-0 shadow">
+            <i data-lucide="${c.icon}" class="w-6 h-6"></i>
           </div>
-          <div>
-            <div class="text-2xl font-black text-navy-900 leading-none">${c.value}</div>
-            <div class="text-xs font-medium text-slate-500 mt-1">${c.label}</div>
+          <div class="min-w-0 relative z-10">
+            <div class="text-2xl sm:text-3xl font-black leading-none">${c.value}</div>
+            <div class="text-xs font-medium text-slate-300 mt-1 truncate">${c.label}</div>
+            <div class="text-[11px] font-bold ${c.linkText} mt-1.5 inline-flex items-center gap-1 group-hover:translate-x-0.5 transition">
+              Lihat Detail →
+            </div>
+          </div>
+        </button>
+      `).join('') + `
+        <div class="col-span-2 md:col-span-1 bg-gradient-to-br from-navy-900 to-navy-950 text-white rounded-2xl p-4 shadow-lg border border-white/10 flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 text-xs font-bold text-slate-200">
+              <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+              </span>
+              Kejuaraan Dimulai
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5 text-center" id="countdown-grid">
+            <div class="bg-navy-950/80 border border-white/10 rounded-lg py-1.5"><div id="cd-days" class="text-base font-black text-white leading-none">00</div><div class="text-[9px] text-slate-400 mt-0.5">Hari</div></div>
+            <div class="bg-navy-950/80 border border-white/10 rounded-lg py-1.5"><div id="cd-hours" class="text-base font-black text-white leading-none">00</div><div class="text-[9px] text-slate-400 mt-0.5">Jam</div></div>
+            <div class="bg-navy-950/80 border border-white/10 rounded-lg py-1.5"><div id="cd-mins" class="text-base font-black text-white leading-none">00</div><div class="text-[9px] text-slate-400 mt-0.5">Menit</div></div>
+            <div class="bg-navy-950/80 border border-white/10 rounded-lg py-1.5"><div id="cd-secs" class="text-base font-black text-white leading-none">00</div><div class="text-[9px] text-slate-400 mt-0.5">Detik</div></div>
           </div>
         </div>
-      `).join('');
+      `;
+      updateCountdown();
+    }
+
+    function goToPublicTab(tab) {
+      switchPublicTab(tab);
+      const target = document.getElementById('public-tabs');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updateCountdown() {
+      const targetDate = new Date('2026-12-18T08:00:00+07:00').getTime();
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      const pad = n => String(n).padStart(2, '0');
+      const dEl = document.getElementById('cd-days');
+      if (!dEl) return;
+      dEl.textContent = pad(d);
+      document.getElementById('cd-hours').textContent = pad(h);
+      document.getElementById('cd-mins').textContent = pad(m);
+      document.getElementById('cd-secs').textContent = pad(s);
     }
 
     function switchPublicTab(tab) {
@@ -615,6 +690,35 @@
                 </div>
               </div>
             `).join('')}
+          </div>
+        `;
+      } else if (state.publicTab === 'tim') {
+        const teams = state.data.teams || [];
+        box.innerHTML = `
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${teams.map(t => {
+              const sch = state.data.schools.find(s => s.id === t.schoolId);
+              return `
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="font-bold text-sm text-navy-900 truncate">${t.name}</div>
+                        <div class="text-xs text-slate-500 truncate">${sch ? sch.name : '-'}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-navy-900 font-semibold">${t.category}</span>
+                    <span class="text-slate-600 font-medium">${t.members || 0} Pemain</span>
+                  </div>
+                  <div class="text-xs text-slate-500">Pelatih/Pendamping: <strong class="text-slate-700">${t.coach || '-'}</strong></div>
+                </div>
+              `;
+            }).join('') || '<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 text-sm">Belum ada data tim terdaftar.</div>'}
           </div>
         `;
       } else if (state.publicTab === 'atlet') {
@@ -722,11 +826,13 @@
         ? [
             { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard' },
             { id: 'schools', label: 'Data Sekolah SD', icon: 'school' },
+            { id: 'teams', label: 'Data Tim', icon: 'users-round' },
             { id: 'athletes', label: 'Data Atlet', icon: 'users' },
             { id: 'settings', label: 'Pengaturan & Backup', icon: 'settings' }
           ]
         : [
             { id: 'dashboard', label: 'Profil Sekolah', icon: 'school' },
+            { id: 'teams', label: 'Tim Sekolah Saya', icon: 'users-round' },
             { id: 'athletes', label: 'Atlet Sekolah Saya', icon: 'users' }
           ];
 
@@ -792,34 +898,34 @@
               </div>
               <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow">Simpan Profil Sekolah</button>
             </form>
-          `;
-        }
-      } else if (section === 'schools' && isAdmin) {
-        if (title) title.textContent = 'Kelola Data Sekolah SD';
+      } else if (section === 'teams') {
+        if (title) title.textContent = isAdmin ? 'Kelola Data Tim' : 'Tim Sekolah Saya';
+        const list = isAdmin ? (state.data.teams || []) : (state.data.teams || []).filter(t => t.schoolId === state.currentUser.schoolId);
         content.innerHTML = `
-          <form onsubmit="handleAddSchoolAdmin(event)" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm grid sm:grid-cols-4 gap-3">
-            <input id="adm-npsn" type="text" required placeholder="NPSN" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-            <input id="adm-name" type="text" required placeholder="Nama Sekolah" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-            <select id="adm-status" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="Negeri">Negeri</option>
-              <option value="Swasta">Swasta</option>
+          <form onsubmit="handleAddTeam(event)" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <input id="tm-name" type="text" required placeholder="Nama Tim (mis: Tim Futsal SDN...)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <select id="tm-cat" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+              ${CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('')}
             </select>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 text-white font-bold text-sm">+ Tambah Sekolah</button>
+            <input id="tm-coach" type="text" placeholder="Nama Pelatih" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <input id="tm-members" type="number" min="1" value="5" placeholder="Jml Pemain" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-bold text-sm">+ Tambah Tim</button>
           </form>
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 text-xs uppercase text-slate-600 border-b">
-                <tr><th class="px-4 py-3">NPSN</th><th class="px-4 py-3">Nama Sekolah</th><th class="px-4 py-3">Status</th><th class="px-4 py-3 text-right">Aksi</th></tr>
+                <tr><th class="px-4 py-3">Nama Tim</th><th class="px-4 py-3">Cabor</th><th class="px-4 py-3">Pelatih</th><th class="px-4 py-3 text-center">Pemain</th><th class="px-4 py-3 text-right">Aksi</th></tr>
               </thead>
               <tbody class="divide-y">
-                ${state.data.schools.map(s => `
+                ${list.map(t => `
                   <tr>
-                    <td class="px-4 py-3 font-mono text-xs">${s.npsn}</td>
-                    <td class="px-4 py-3 font-bold">${s.name}</td>
-                    <td class="px-4 py-3">${s.status}</td>
-                    <td class="px-4 py-3 text-right"><button onclick="deleteSchool('${s.id}')" class="text-rose-600 hover:underline text-xs font-bold">Hapus</button></td>
+                    <td class="px-4 py-3 font-bold">${t.name}</td>
+                    <td class="px-4 py-3">${t.category}</td>
+                    <td class="px-4 py-3 text-slate-600">${t.coach || '-'}</td>
+                    <td class="px-4 py-3 text-center font-bold">${t.members || 0}</td>
+                    <td class="px-4 py-3 text-right"><button onclick="deleteTeam('${t.id}')" class="text-rose-600 hover:underline text-xs font-bold">Hapus</button></td>
                   </tr>
-                `).join('')}
+                `).join('') || '<tr><td colspan="5" class="p-6 text-center text-slate-500 text-xs">Belum ada data tim.</td></tr>'}
               </tbody>
             </table>
           </div>
@@ -925,11 +1031,25 @@
       showToast('Atlet dihapus', 'info');
     }
 
-    function toggleRegistration() {
-      state.data.settings.registrationOpen = !state.data.settings.registrationOpen;
+    function handleAddTeam(e) {
+      e.preventDefault();
+      if (!state.data.teams) state.data.teams = [];
+      const name = document.getElementById('tm-name').value.trim();
+      const category = document.getElementById('tm-cat').value;
+      const coach = document.getElementById('tm-coach').value.trim();
+      const members = parseInt(document.getElementById('tm-members').value, 10) || 1;
+      const schoolId = state.currentUser.role === 'school' ? state.currentUser.schoolId : (state.data.schools[0]?.id || 's1');
+      state.data.teams.push({ id: 't' + Date.now(), schoolId, name, category, coach, members });
       saveData();
-      renderAdminSection('settings');
-      showToast('Status pendaftaran diperbarui');
+      renderAdminSection('teams');
+      showToast('Tim berhasil ditambahkan');
+    }
+
+    function deleteTeam(id) {
+      state.data.teams = (state.data.teams || []).filter(t => t.id !== id);
+      saveData();
+      renderAdminSection('teams');
+      showToast('Tim dihapus', 'info');
     }
 
     function exportBackupJSON() {
@@ -954,6 +1074,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       loadData();
       refreshAllPublic();
+      setInterval(updateCountdown, 1000);
     });
   </script>
 </body>
